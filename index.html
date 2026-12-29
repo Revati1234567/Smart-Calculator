@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body data-theme="midnight">
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <main class="app-container">
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div>
+                <p class="eyebrow">SMART TOOLS / CALCULATION</p>
+
+                <h1>Calculator<span>.</span></h1>
+
+                <p class="subtitle">
+                    A smarter way to calculate.
+                </p>
+            </div>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                READY
+            </div>
+
+        </header>
+
+
+        <!-- MAIN LAYOUT -->
+
+        <section class="calculator-layout">
+
+            <!-- CALCULATOR -->
+
+            <div class="calculator-card">
+
+                <!-- THEME CUSTOMIZER -->
+
+                <section class="theme-section">
+
+                    <div class="theme-heading">
+                        <div>
+                            <p class="theme-title">
+                                PERSONALIZE YOUR CALCULATOR
+                            </p>
+
+                            <p class="theme-subtitle">
+                                Choose your favourite appearance
+                            </p>
+                        </div>
+
+                        <span class="theme-icon">✦</span>
+                    </div>
+
+
+                    <div class="theme-options">
+
+                        <button class="theme-btn active" data-theme="midnight">
+                            <span class="theme-color midnight-color"></span>
+                            Midnight
+                        </button>
+
+                        <button class="theme-btn" data-theme="pink">
+                            <span class="theme-color pink-color"></span>
+                            Pink Dream
+                        </button>
+
+                        <button class="theme-btn" data-theme="emerald">
+                            <span class="theme-color emerald-color"></span>
+                            Emerald
+                        </button>
+
+                        <button class="theme-btn" data-theme="sunset">
+                            <span class="theme-color sunset-color"></span>
+                            Sunset
+                        </button>
+
+                    </div>
+
+
+                    <!-- CUSTOM COLOR PICKER -->
+
+                    <div class="custom-color-area">
+
+                        <label for="custom-color">
+                            Custom accent color
+                        </label>
+
+                        <div class="color-picker-wrapper">
+
+                            <input
+                                type="color"
+                                id="custom-color"
+                                value="#28d9e8"
+                                aria-label="Choose custom accent color"
+                            >
+
+                            <span id="color-value">
+                                #28D9E8
+                            </span>
+
+                            <button id="reset-theme" type="button">
+                                Reset
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- DISPLAY -->
+
+                <div class="display-area">
+
+                    <div class="display-top">
+
+                        <span>DISPLAY</span>
+
+                        <span class="live-label">● LIVE</span>
+
+                    </div>
+
+                    <div
+                        id="previous-operand"
+                        class="previous-operand">
+                    </div>
+
+                    <input
+                        type="text"
+                        id="current-operand"
+                        class="current-operand"
+                        value="0"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        spellcheck="false"
+                        aria-label="Editable calculator display"
+                    >
+
+                    <p class="display-hint">
+                        Click between digits to edit
+                    </p>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="button-grid">
+
+                    <button class="btn utility" data-action="clear">AC</button>
+                    <button class="btn utility" data-action="delete">DEL</button>
+                    <button class="btn utility" data-action="percent">%</button>
+                    <button class="btn operator" data-operator="÷">÷</button>
+
+                    <button class="btn number" data-number="7">7</button>
+                    <button class="btn number" data-number="8">8</button>
+                    <button class="btn number" data-number="9">9</button>
+                    <button class="btn operator" data-operator="×">×</button>
+
+                    <button class="btn number" data-number="4">4</button>
+                    <button class="btn number" data-number="5">5</button>
+                    <button class="btn number" data-number="6">6</button>
+                    <button class="btn operator" data-operator="−">−</button>
+
+                    <button class="btn number" data-number="1">1</button>
+                    <button class="btn number" data-number="2">2</button>
+                    <button class="btn number" data-number="3">3</button>
+                    <button class="btn operator" data-operator="+">+</button>
+
+                    <button class="btn utility" data-action="sign">+/−</button>
+                    <button class="btn number" data-number="0">0</button>
+                    <button class="btn number" data-action="decimal">.</button>
+                    <button class="btn equals" data-action="calculate">=</button>
+
+                </div>
+
+
+                <div class="keyboard-hint">
+
+                    <span>⌨ Keyboard supported</span>
+
+                    <span>Enter = Calculate</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- HISTORY -->
+
+            <aside class="history-card">
+
+                <div class="history-header">
+
+                    <div>
+                        <p class="eyebrow">YOUR ACTIVITY</p>
+                        <h2>History</h2>
+                    </div>
+
+                    <button
+                        id="clear-history"
+                        class="clear-history"
+                        type="button">
+                        Clear
+                    </button>
+
+                </div>
+
+
+                <div id="history-list" class="history-list">
+
+                    <div class="empty-history">
+
+                        <span>◷</span>
+
+                        <p>No calculations yet</p>
+
+                        <small>
+                            Your calculations will appear here.
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+            <p>
+                SMART CALCULATOR
+                <span>•</span>
+                BUILT WITH HTML, CSS & JAVASCRIPT
+            </p>
+        </footer>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

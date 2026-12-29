@@ -1,0 +1,589 @@
+
+/* =====================================
+   GLOBAL STYLES
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #080b18;
+    --card: rgba(19, 25, 48, 0.94);
+    --border: rgba(255, 255, 255, 0.08);
+    --accent: #28d9e8;
+    --accent-secondary: #9270ff;
+    --text: #f4f5ff;
+    --muted: #858da9;
+    --button-bg: #202945;
+    --display-bg: #151d38;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 18px;
+    overflow-x: hidden;
+    transition: background 0.35s, color 0.35s;
+}
+
+
+/* =====================================
+   BACKGROUND
+===================================== */
+
+.background-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.18;
+    pointer-events: none;
+    transition: background 0.35s;
+}
+
+.glow-one {
+    background: var(--accent-secondary);
+    top: -100px;
+    left: -100px;
+}
+
+.glow-two {
+    background: var(--accent);
+    bottom: -130px;
+    right: -100px;
+}
+
+
+/* =====================================
+   MAIN CONTAINER
+===================================== */
+
+.app-container {
+    width: 100%;
+    max-width: 1050px;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.top-header h1 {
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.top-header h1 span {
+    color: var(--accent);
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+.status {
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.04);
+    padding: 10px 15px;
+    border-radius: 30px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--accent);
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-right: 6px;
+    box-shadow: 0 0 10px var(--accent);
+}
+
+
+/* =====================================
+   LAYOUT
+===================================== */
+
+.calculator-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 25px;
+    align-items: stretch;
+}
+
+.calculator-card,
+.history-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    padding: 25px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    transition: background 0.35s, border-color 0.35s;
+}
+
+
+/* =====================================
+   THEME CUSTOMIZER
+===================================== */
+
+.theme-section {
+    margin-bottom: 22px;
+}
+
+.theme-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.theme-title {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+
+.theme-subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.theme-icon {
+    color: var(--accent);
+    font-size: 23px;
+}
+
+.theme-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 13px;
+}
+
+.theme-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.04);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.theme-btn:hover {
+    transform: translateY(-2px);
+}
+
+.theme-btn.active {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.theme-color {
+    height: 13px;
+    width: 13px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.midnight-color {
+    background: linear-gradient(135deg, #28D9E8, #9270FF);
+}
+
+.pink-color {
+    background: linear-gradient(135deg, #FF79C6, #B56BFF);
+}
+
+.emerald-color {
+    background: linear-gradient(135deg, #52E0A0, #20BFA5);
+}
+
+.sunset-color {
+    background: linear-gradient(135deg, #FFB347, #FF7849);
+}
+
+.custom-color-area {
+    margin-top: 17px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.025);
+}
+
+.custom-color-area label {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.color-picker-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#custom-color {
+    width: 35px;
+    height: 30px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+#custom-color::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+#custom-color::-webkit-color-swatch {
+    border: 2px solid var(--border);
+    border-radius: 8px;
+}
+
+#color-value {
+    color: var(--text);
+    font-size: 11px;
+    flex: 1;
+}
+
+#reset-theme {
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.06);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+/* =====================================
+   DISPLAY
+===================================== */
+
+.display-area {
+    background: linear-gradient(140deg, var(--display-bg), var(--card));
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    padding: 20px;
+    min-height: 160px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.display-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+}
+
+.live-label {
+    color: var(--accent);
+}
+
+.previous-operand {
+    text-align: right;
+    color: var(--muted);
+    font-size: 16px;
+    min-height: 27px;
+    margin-top: 15px;
+}
+
+.current-operand {
+    width: 100%;
+    min-width: 0;
+    margin-top: 4px;
+    padding: 0;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(30px, 5vw, 45px);
+    font-weight: 600;
+    color: var(--text);
+    text-align: right;
+    background: transparent;
+    border: none;
+    outline: none;
+    caret-color: var(--accent);
+}
+
+.display-hint {
+    text-align: right;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+
+/* =====================================
+   CALCULATOR BUTTONS
+===================================== */
+
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    border: 1px solid transparent;
+    height: 65px;
+    border-radius: 16px;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.2);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.number {
+    background: var(--button-bg);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.utility {
+    background: rgba(255,255,255,0.09);
+    color: var(--text);
+    font-size: 16px;
+}
+
+.operator {
+    background: color-mix(in srgb, var(--accent-secondary) 18%, transparent);
+    border-color: var(--border);
+    color: var(--accent);
+}
+
+.equals {
+    background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+    color: #ffffff;
+    box-shadow: 0 6px 22px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.keyboard-hint {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 20px;
+}
+
+
+/* =====================================
+   HISTORY
+===================================== */
+
+.history-card {
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.history-header h2 {
+    font-size: 23px;
+}
+
+.clear-history {
+    background: rgba(255,93,132,0.1);
+    border: 1px solid rgba(255,93,132,0.15);
+    color: #ff809d;
+    padding: 9px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.clear-history:hover {
+    background: rgba(255,93,132,0.2);
+}
+
+.history-list {
+    flex: 1;
+    padding-top: 15px;
+    overflow-y: auto;
+    max-height: 390px;
+}
+
+.empty-history {
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--muted);
+    text-align: center;
+}
+
+.empty-history span {
+    font-size: 35px;
+    margin-bottom: 12px;
+    color: var(--accent-secondary);
+}
+
+.empty-history p {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.empty-history small {
+    font-size: 11px;
+}
+
+.history-item {
+    padding: 14px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.025);
+    border-radius: 13px;
+    margin-bottom: 10px;
+    animation: appear 0.25s ease;
+}
+
+.history-expression {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.history-result {
+    color: var(--accent);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    text-align: center;
+    margin-top: 35px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+footer span {
+    color: var(--accent);
+}
+
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 750px) {
+
+    body {
+        align-items: flex-start;
+        padding: 25px 14px;
+    }
+
+    .calculator-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .history-card {
+        min-height: 300px;
+    }
+
+    .top-header h1 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .calculator-card,
+    .history-card {
+        padding: 15px;
+    }
+
+    .button-grid {
+        gap: 8px;
+    }
+
+    .btn {
+        height: 58px;
+        border-radius: 12px;
+    }
+
+    .theme-btn {
+        font-size: 10px;
+        padding: 8px;
+    }
+}
